@@ -1,7 +1,9 @@
 """ClipProj Seq Fixer — a CLIP pass-through node for long-sequence attention on Intel Arc.
 
-This is an **Intel Arc only** workaround. It exists because of two regressions in
-Intel's compute-runtime driver (see CONTEXT.md) that corrupt or OOM the text
+This is an **Intel Arc only** workaround for
+`ComfyUI-ClipProj <https://github.com/nicolab28/ComfyUI-ClipProj>`_. It exists
+because of two regressions in Intel's compute-runtime driver
+(`intel/compute-runtime` issues #963 and #973) that corrupt or OOM the text
 encoder's causal self-attention under memory pressure. On NVIDIA/AMD it is a
 harmless no-op.
 
@@ -24,7 +26,7 @@ It wraps the CLIP and adds three independent toggles:
 
 POTENTIALLY OBSOLETE: this node is a stop-gap. Once Intel fixes the compute-runtime
 bugs in #963 / #973, the chunked-attention workaround can be disabled (and this
-whole pack can be removed). See CONTEXT.md for the driver issues.
+whole pack can be removed).
 
 Nothing here depends on the ClipProj node's internals, so updating ComfyUI-ClipProj
 does not lose the workaround or the diagnostics.

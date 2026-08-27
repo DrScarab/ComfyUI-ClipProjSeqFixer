@@ -2,7 +2,13 @@
 
 A [ComfyUI](https://github.com/comfyanonymous/ComfyUI) custom node that wraps a
 `CLIP` with toggleable diagnostics and an **exact chunked-attention workaround**
-for a long-sequence bug in the interaction projection and **Intel Arc** GPUs.
+for a long-sequence bug in the interaction between
+[ComfyUI-ClipProj](https://github.com/nicolab28/ComfyUI-ClipProj) (the projection
+node) and **Intel Arc** GPUs.
+
+> Everything here targets the text-encoder output produced by
+> [ComfyUI-ClipProj](https://github.com/nicolab28/ComfyUI-ClipProj): the node is a
+> pass-through meant to be wired **after** a ClipProj projection node.
 
 > **Intel Arc only.** This node exists to work around two regressions in Intel's
 > `intel/compute-runtime` driver (the Level-Zero / OpenCL runtime). On NVIDIA or
@@ -17,8 +23,9 @@ for a long-sequence bug in the interaction projection and **Intel Arc** GPUs.
 
 ## What it does
 
-Wire it **after** the ClipProj projection node, before the node that consumes the
-`CLIP` (e.g. a MiniMax H3 text-encoder node):
+Wire it **after** the [ComfyUI-ClipProj](https://github.com/nicolab28/ComfyUI-ClipProj)
+projection node, before the node that consumes the `CLIP` (e.g. a MiniMax H3
+text-encoder node):
 
 ```
 Load CLIP  →  ClipProj Apply  →  ClipProj Seq Fixer  →  H3 node's "clip" input
@@ -59,8 +66,9 @@ materialised — peak memory is O(seq × chunk) instead, dropping the encode fro
 - Exact — verified **bit-identical** to full causal attention.
 - The workaround only affects the one-time text-encoder encode; DiT sampling is
   untouched.
-- It is **self-contained** and deliberately does not touch `ComfyUI-ClipProj`, so
-  that node can be updated freely without losing the fix.
+- It is **self-contained** and deliberately does not touch
+  [ComfyUI-ClipProj](https://github.com/nicolab28/ComfyUI-ClipProj), so that node
+  can be updated freely without losing the fix.
 
 ## Installation
 
@@ -79,9 +87,10 @@ The node then appears in the `diagnostics` category as **ClipProj Seq Fixer**.
   PyTorch).
 - **CUDA / other backends**: the node is a no-op — it just passes the CLIP through
   with the standard attention path.
-- **Requires**: `ComfyUI-ClipProj` upstream is recommended but not strictly
-  required to import this node; the workaround targets the text-encoder attention
-  regardless of which projection node produced the CLIP.
+- **Requires**: [ComfyUI-ClipProj](https://github.com/nicolab28/ComfyUI-ClipProj)
+  upstream is recommended but not strictly required to import this node; the
+  workaround targets the text-encoder attention regardless of which projection
+  node produced the CLIP.
 
 ## License
 
