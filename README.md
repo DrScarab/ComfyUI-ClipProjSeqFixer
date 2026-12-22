@@ -94,4 +94,4 @@ The node then appears in the `diagnostics` category as **ClipProj Seq Fixer**.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MITNC-1.0 — see [LICENSE](LICENSE).
